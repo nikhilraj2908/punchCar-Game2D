@@ -1,0 +1,194 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Theme" path="res://assets/visuals/ui/arena_theme.tres" id="95_theme"]
+[ext_resource type="FontFile" path="res://assets/visuals/ui/fonts/title.ttf" id="96_title"]
+[ext_resource type="Script" path="res://scripts/ui/play_with_friends_screen.gd" id="1_pwf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_create"]
+bg_color = Color(0.07, 0.65, 0.72, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.4, 0.99, 1, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_subcard"]
+bg_color = Color(0.04, 0.08, 0.14, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.55, 0.65, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="PlayWithFriendsScreen" type="Control"]
+theme = ExtResource("95_theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pwf")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.09, 0.88)
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -325.0
+offset_right = 420.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("96_title")
+theme_override_colors/font_color = Color(0.4, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "PLAY WITH FRIENDS"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "COMMON ARENA • UP TO 8 PLAYERS"
+horizontal_alignment = 1
+
+[node name="ProfileRow" type="HBoxContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="Card/Margin/VBox/ProfileRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "NAME"
+
+[node name="NameInput" type="LineEdit" parent="Card/Margin/VBox/ProfileRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter your nickname"
+max_length = 14
+
+[node name="ColorRow" type="HBoxContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ColorTitle" type="Label" parent="Card/Margin/VBox/ColorRow"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "CAR"
+
+[node name="PrevColorButton" type="Button" parent="Card/Margin/VBox/ColorRow"]
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+text = "<"
+
+[node name="ColorSwatch" type="ColorRect" parent="Card/Margin/VBox/ColorRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+color = Color(0.22, 0.88, 0.98, 1)
+
+[node name="ColorNameLabel" type="Label" parent="Card/Margin/VBox/ColorRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Ion Cyan"
+horizontal_alignment = 1
+
+[node name="NextColorButton" type="Button" parent="Card/Margin/VBox/ColorRow"]
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+text = ">"
+
+[node name="CreateRoomButton" type="Button" parent="Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("96_title")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_create")
+text = "CREATE ROOM"
+
+[node name="OrLabel" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.75, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+text = "— OR JOIN A FRIEND'S ROOM —"
+horizontal_alignment = 1
+
+[node name="JoinCard" type="PanelContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_subcard")
+
+[node name="JoinVBox" type="VBoxContainer" parent="Card/Margin/VBox/JoinCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CodeInput" type="LineEdit" parent="Card/Margin/VBox/JoinCard/JoinVBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+placeholder_text = "Room Code (e.g. K7P9M2)"
+alignment = 1
+max_length = 8
+
+[node name="HostIpInput" type="LineEdit" parent="Card/Margin/VBox/JoinCard/JoinVBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+placeholder_text = "Host IP (LAN, default 127.0.0.1)"
+alignment = 1
+
+[node name="JoinRoomButton" type="Button" parent="Card/Margin/VBox/JoinCard/JoinVBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("96_title")
+theme_override_font_sizes/font_size = 22
+text = "JOIN ROOM"
+
+[node name="StatusLabel" type="Label" parent="Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "BACK"

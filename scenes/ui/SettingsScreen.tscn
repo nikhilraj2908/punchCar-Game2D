@@ -1,0 +1,195 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://assets/visuals/ui/arena_theme.tres" id="95_theme"]
+[ext_resource type="FontFile" path="res://assets/visuals/ui/fonts/title.ttf" id="96_title"]
+[ext_resource type="Script" path="res://scripts/ui/settings_screen.gd" id="1_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play"]
+bg_color = Color(0.07, 0.65, 0.72, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.4, 0.99, 1, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="SettingsScreen" type="Control"]
+theme = ExtResource("95_theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.09, 0.9)
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -470.0
+offset_top = -325.0
+offset_right = 470.0
+offset_bottom = 325.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("96_title")
+theme_override_colors/font_color = Color(0.4, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 34
+text = "GAME SETTINGS"
+horizontal_alignment = 1
+
+[node name="ModeHeader" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "1. SELECT GAME MODE"
+
+[node name="ModeRow" type="HBoxContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BlitzButton" type="Button" parent="Card/Margin/VBox/ModeRow"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "2:30 BLITZ\nUnlimited revives\nMost KOs wins"
+
+[node name="KillRaceButton" type="Button" parent="Card/Margin/VBox/ModeRow"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "10-KILL RACE\nUnlimited revives\nFirst to 10 KOs wins"
+
+[node name="LastStandingButton" type="Button" parent="Card/Margin/VBox/ModeRow"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "LAST CAR STANDING\n1 Life • No revives\nLast survivor wins"
+
+[node name="ThemeHeader" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "2. SELECT ARENA THEME"
+
+[node name="ThemeRow" type="HBoxContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ClassicButton" type="Button" parent="Card/Margin/VBox/ThemeRow"]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "CLASSIC ARENA\nBalanced pits"
+
+[node name="IceButton" type="Button" parent="Card/Margin/VBox/ThemeRow"]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "ICE AGE\nSlippery + Extra KB"
+
+[node name="VolcanoButton" type="Button" parent="Card/Margin/VBox/ThemeRow"]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "VOLCANO\nMagma Foundry"
+
+[node name="CyberButton" type="Button" parent="Card/Margin/VBox/ThemeRow"]
+custom_minimum_size = Vector2(0, 82)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "NEON CYBER\nBouncy Pinball Walls"
+
+[node name="CarHeader" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "3. SELECT YOUR CAR"
+
+[node name="CarRow" type="HBoxContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PrevCarButton" type="Button" parent="Card/Margin/VBox/CarRow"]
+custom_minimum_size = Vector2(72, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "<"
+
+[node name="CarPreview" type="TextureRect" parent="Card/Margin/VBox/CarRow"]
+custom_minimum_size = Vector2(110, 72)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CarNameLabel" type="Label" parent="Card/Margin/VBox/CarRow"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("96_title")
+theme_override_colors/font_color = Color(1, 0.86, 0.28, 1)
+theme_override_font_sizes/font_size = 24
+text = "Ion Cyan"
+horizontal_alignment = 1
+
+[node name="NextCarButton" type="Button" parent="Card/Margin/VBox/CarRow"]
+custom_minimum_size = Vector2(72, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = ">"
+
+[node name="BottomRow" type="HBoxContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="Card/Margin/VBox/BottomRow"]
+custom_minimum_size = Vector2(220, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "SAVE & BACK"
+
+[node name="PlayButton" type="Button" parent="Card/Margin/VBox/BottomRow"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("96_title")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_play")
+text = "PLAY NOW"

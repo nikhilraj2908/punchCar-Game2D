@@ -1,0 +1,87 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/car.gd" id="1_car"]
+[ext_resource type="Script" path="res://scripts/car_visual.gd" id="2_car_vis"]
+[ext_resource type="Script" path="res://scripts/glove_visual.gd" id="3_glove_vis"]
+[ext_resource type="Script" path="res://scripts/ai_controller.gd" id="4_ai"]
+[ext_resource type="Script" path="res://scripts/components/punch_system.gd" id="5_punch"]
+[ext_resource type="Script" path="res://scripts/powers/power_equipment_visual.gd" id="6_equip"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_car"]
+size = Vector2(50, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_glove"]
+radius = 16.0
+
+[node name="Car" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_car")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.28, 1.28)
+shape = SubResource("RectangleShape2D_car")
+
+[node name="SkidParticles" type="CPUParticles2D" parent="."]
+position = Vector2(-18, 0)
+emitting = false
+amount = 20
+lifetime = 0.35
+local_coords = false
+direction = Vector2(-1, 0)
+spread = 28.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 65.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color = Color(0.82, 0.84, 0.9, 0.35)
+
+[node name="BodyVisual" type="Node2D" parent="."]
+scale = Vector2(1.28, 1.28)
+script = ExtResource("2_car_vis")
+
+[node name="EquipmentVisual" type="Node2D" parent="."]
+scale = Vector2(1.28, 1.28)
+script = ExtResource("6_equip")
+
+[node name="GlovePivot" type="Node2D" parent="."]
+scale = Vector2(1.28, 1.28)
+script = ExtResource("5_punch")
+
+[node name="SpringLine" type="Line2D" parent="GlovePivot"]
+points = PackedVector2Array(22, 0, 30, 0)
+width = 5.5
+default_color = Color(0.7, 0.81, 0.9, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="GloveArea" type="Area2D" parent="GlovePivot"]
+position = Vector2(34, 0)
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GlovePivot/GloveArea"]
+position = Vector2(4, 0)
+shape = SubResource("CircleShape2D_glove")
+
+[node name="GloveVisual" type="Node2D" parent="GlovePivot/GloveArea"]
+script = ExtResource("3_glove_vis")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -48.0
+offset_top = -46.0
+offset_right = 48.0
+offset_bottom = -23.0
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 15
+text = "Player"
+horizontal_alignment = 1
+
+[node name="AIController" type="Node" parent="."]
+script = ExtResource("4_ai")

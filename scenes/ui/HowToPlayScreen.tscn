@@ -1,0 +1,133 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://assets/visuals/ui/arena_theme.tres" id="95_theme"]
+[ext_resource type="FontFile" path="res://assets/visuals/ui/fonts/title.ttf" id="96_title"]
+[ext_resource type="Script" path="res://scripts/ui/how_to_play_screen.gd" id="1_htp"]
+
+[node name="HowToPlayScreen" type="Control"]
+theme = ExtResource("95_theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_htp")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.09, 0.88)
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -315.0
+offset_right = 420.0
+offset_bottom = 315.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 26
+
+[node name="VBox" type="VBoxContainer" parent="Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Card/Margin/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("96_title")
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 42
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Card/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RulesVBox" type="VBoxContainer" parent="Card/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="ControlsTitle" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "1. STEERING & DRIFTING"
+
+[node name="ControlsBody" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "• Mobile: Drag the Left Thumbstick to steer and drift around the arena.\n• Desktop: Use WASD or Arrow Keys."
+autowrap_mode = 3
+
+[node name="PunchTitle" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.42, 1)
+theme_override_font_sizes/font_size = 20
+text = "2. SPRING PUNCH & MEGA PUNCH"
+
+[node name="PunchBody" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "• Tap PUNCH (or Space/J) for a fast Quick Jab.\n• Hold PUNCH up to 0.75s to charge a MEGA PUNCH — deals 1.85x knockback with extended spring reach and a forward lunge!"
+autowrap_mode = 3
+
+[node name="PitsTitle" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.65, 0.25, 1)
+theme_override_font_sizes/font_size = 20
+text = "3. DANGER PITS & SUDDEN DEATH"
+
+[node name="PitsBody" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "• 5 Red Danger Pits are active from the start. Falling into any pit eliminates your car!\n• At 60s: 2 extra black holes open.\n• In the final 35 seconds, all black holes expand."
+autowrap_mode = 3
+
+[node name="PowerTitle" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.35, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 20
+text = "4. POWER CRATES"
+
+[node name="PowerBody" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "• Collect a colored crate near a black hole. Use POWER (E/K on desktop) to fire a rocket, gun burst or cannon.\n• Boost, shield and Black Hole Drive activate on pickup. Watch their countdown rings. Drive safely across a black hole only while the aqua power is active."
+autowrap_mode = 3
+
+[node name="WinTitle" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.95, 0.55, 1)
+theme_override_font_sizes/font_size = 20
+text = "5. VICTORY"
+
+[node name="WinBody" type="Label" parent="Card/Margin/VBox/Scroll/RulesVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "• Earn the most knockouts in 2 minutes 30 seconds. Cars respawn after 2.2 seconds."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Card/Margin/VBox"]
+custom_minimum_size = Vector2(200, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "BACK"

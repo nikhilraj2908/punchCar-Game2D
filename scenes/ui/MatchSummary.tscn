@@ -1,0 +1,71 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://assets/visuals/ui/arena_theme.tres" id="95_theme"]
+[ext_resource type="FontFile" path="res://assets/visuals/ui/fonts/title.ttf" id="96_title"]
+[ext_resource type="Script" path="res://scripts/ui/match_summary.gd" id="1_summary"]
+
+[node name="MatchSummary" type="Control"]
+theme = ExtResource("95_theme")
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_summary")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.1, 0.72)
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -175.0
+offset_right = 240.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("96_title")
+theme_override_font_sizes/font_size = 44
+text = "CHAMPION!"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Rank: #1 / 8\nKnockouts: 0\nTime Survived: 00:00"
+horizontal_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="Card/VBox"]
+custom_minimum_size = Vector2(220, 54)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+text = "PLAY AGAIN"
+
+[node name="HomeButton" type="Button" parent="Card/VBox"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "HOME"

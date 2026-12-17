@@ -1,0 +1,107 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Theme" path="res://assets/visuals/ui/arena_theme.tres" id="6_theme"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="2_touch"]
+[ext_resource type="Script" path="res://scripts/ui/kill_feed.gd" id="3_feed"]
+[ext_resource type="PackedScene" path="res://scenes/ui/StartMenu.tscn" id="4_start"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MatchSummary.tscn" id="5_summary"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0.75)
+theme = ExtResource("6_theme")
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 114.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="ExitButton" type="Button" parent="TopBar"]
+layout_mode = 1
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 122.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 20
+text = "EXIT"
+
+[node name="Panel" type="PanelContainer" parent="TopBar"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 14.0
+offset_right = 260.0
+offset_bottom = 78.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="TopBar/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="AliveLabel" type="Label" parent="TopBar/Panel/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 21
+text = "ALIVE: 8"
+
+[node name="TimerLabel" type="Label" parent="TopBar/Panel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.28, 1)
+theme_override_font_sizes/font_size = 24
+text = "02:30"
+
+[node name="KillsLabel" type="Label" parent="TopBar/Panel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "KOs: 0"
+
+[node name="SuddenDeathLabel" type="Label" parent="TopBar"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 84.0
+offset_right = 180.0
+offset_bottom = 114.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "SUDDEN DEATH: PITS EXPANDING!"
+horizontal_alignment = 1
+
+[node name="KillFeed" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 114.0
+offset_right = -16.0
+offset_bottom = 250.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("3_feed")
+
+[node name="TouchControls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_touch")
+
+[node name="StartMenu" parent="." instance=ExtResource("4_start")]
+
+[node name="MatchSummary" parent="." instance=ExtResource("5_summary")]

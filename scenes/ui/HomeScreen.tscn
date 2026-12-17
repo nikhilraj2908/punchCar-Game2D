@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Theme" path="res://assets/visuals/ui/arena_theme.tres" id="95_theme"]
+[ext_resource type="Script" path="res://scripts/ui/home_screen.gd" id="1_home"]
+[ext_resource type="PackedScene" path="res://scenes/BattleSetup.tscn" id="2_setup"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HowToPlayScreen.tscn" id="3_htp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PlayWithFriendsScreen.tscn" id="4_pwf"]
+[ext_resource type="PackedScene" path="res://scenes/ui/RoomLobbyScreen.tscn" id="5_lobby"]
+
+[node name="HomeScreen" type="Control"]
+theme = ExtResource("95_theme")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_home")
+
+[node name="BattleSetup" parent="." instance=ExtResource("2_setup")]
+demo_mode = false
+start_screen = "home"
+
+[node name="HowToPlayScreen" parent="." instance=ExtResource("3_htp")]
+visible = false
+
+[node name="PlayWithFriendsScreen" parent="." instance=ExtResource("4_pwf")]
+visible = false
+
+[node name="RoomLobbyScreen" parent="." instance=ExtResource("5_lobby")]
+visible = false

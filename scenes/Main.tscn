@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/Arena.tscn" id="2_arena"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/components/vfx_manager.gd" id="4_vfx"]
+[ext_resource type="Script" path="res://scripts/components/arena_camera.gd" id="5_cam"]
+[ext_resource type="Script" path="res://scripts/visuals/hybrid_car_layer.gd" id="6_hybrid"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Arena" parent="." instance=ExtResource("2_arena")]
+
+[node name="DangerCircles" type="Node2D" parent="."]
+
+[node name="PowerBoxes" type="Node2D" parent="."]
+
+[node name="Projectiles" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Cars" type="Node2D" parent="."]
+
+[node name="Effects" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("4_vfx")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.15, 1.15)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+script = ExtResource("5_cam")
+
+[node name="HybridVehicles" type="Node2D" parent="."]
+script = ExtResource("6_hybrid")
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

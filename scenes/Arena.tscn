@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/arena_visual.gd" id="1_arena"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(1780, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(60, 1060)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corner"]
+size = Vector2(220, 48)
+
+[node name="Arena" type="Node2D"]
+z_index = -5
+script = ExtResource("1_arena")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 2
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -650)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 650)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-1010, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls"]
+position = Vector2(1010, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="CornerTL" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-922, -562)
+rotation = -0.785398
+shape = SubResource("RectangleShape2D_corner")
+
+[node name="CornerTR" type="CollisionShape2D" parent="Walls"]
+position = Vector2(922, -562)
+rotation = 0.785398
+shape = SubResource("RectangleShape2D_corner")
+
+[node name="CornerBL" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-922, 562)
+rotation = 0.785398
+shape = SubResource("RectangleShape2D_corner")
+
+[node name="CornerBR" type="CollisionShape2D" parent="Walls"]
+position = Vector2(922, 562)
+rotation = -0.785398
+shape = SubResource("RectangleShape2D_corner")
